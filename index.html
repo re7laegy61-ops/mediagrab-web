@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08090b">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="محمّل الميديا: الصق رابط، اختار الجودة، ونزّل. بدون حساب، بدون سيرفر، وبدون تتبع.">
+<title>محمّل الميديا — نزّل أي فيديو</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23D9FF3D'/%3E%3Cpath d='M16 7.5v12m0 0 5-5m-5 5-5-5M9 25.5h14' fill='none' stroke='%2308090B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 4v10"/><path d="m7.5 9.8 4.5 4.5 4.5-4.5"/><path d="M5 19.2h14"/>
+      </svg>
+    </span>
+    <span class="brand-name">محمّل الميديا</span>
+  </div>
+  <a class="ghost-link" href="https://github.com/re7laegy61-ops/mediagrab-web" target="_blank" rel="noopener">
+    <span>الكود</span>
+    <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M8.5 15.5 15.5 8.5"/><path d="M10.2 8.5h5.3v5.3"/>
+    </svg>
+  </a>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1><span>أي رابط.</span><span class="hl">أي صيغة.</span><span>تبقى ملكك.</span></h1>
+    <p class="lede">الصق الرابط، اختار الجودة اللي تحبها، ونزّل. فيديو كامل أو صوت بس.</p>
+    <p class="tiny"><span>بدون حساب</span><span>بدون سيرفر</span><span>بدون تتبع</span></p>
+  </section>
+
+  <section class="card input-card">
+    <label class="micro" for="url">الرابط</label>
+    <div class="field">
+      <input id="url" type="url" inputmode="url" dir="ltr" autocomplete="off" spellcheck="false"
+             placeholder="https://..." aria-label="رابط الفيديو">
+      <button id="paste" class="paste" type="button" title="لصق">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9.2 5.4h5.6v2.7H9.2z"/>
+          <path d="M9.2 6.4H7.4a1.9 1.9 0 0 0-1.9 1.9v10.4a1.9 1.9 0 0 0 1.9 1.9h9.2a1.9 1.9 0 0 0 1.9-1.9V8.3a1.9 1.9 0 0 0-1.9-1.9h-1.8"/>
+        </svg>
+        <span>لصق</span>
+      </button>
+    </div>
+    <button id="analyze" class="btn primary" type="button">تحليل</button>
+    <p id="hint" class="hint" hidden></p>
+  </section>
+
+  <section id="result" class="card result" hidden>
+    <div class="thumb-wrap">
+      <img id="thumb" alt="" loading="lazy">
+      <span id="duration" class="badge"></span>
+    </div>
+    <h2 id="title"></h2>
+    <p id="meta" class="meta"></p>
+    <p id="engine" class="engine"></p>
+
+    <h3 class="label">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m12 3.4 7.8 4.4-7.8 4.4-7.8-4.4z"/><path d="m4.2 12.2 7.8 4.4 7.8-4.4"/><path d="m4.2 16.6 7.8 4.4 7.8-4.4"/>
+      </svg>
+      اختار الجودة
+    </h3>
+    <div id="formats" class="formats" role="radiogroup" aria-label="الجودة"></div>
+
+    <button id="download" class="btn primary" type="button" disabled>تحميل</button>
+
+    <div id="progress" class="progress" hidden>
+      <div class="bar"><span id="bar"></span></div>
+      <p id="pstat" class="pstat"></p>
+    </div>
+
+    <p id="fallback" class="fallback" hidden>
+      <a id="fallback-link" class="btn ghost" href="#" target="_blank" rel="noopener">افتح رابط التحميل</a>
+    </p>
+  </section>
+
+  <section class="sources">
+    <h3 class="label">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="8.6"/><path d="M3.6 12h16.8"/>
+        <path d="M12 3.4c2.4 2.3 3.6 5.2 3.6 8.6s-1.2 6.3-3.6 8.6c-2.4-2.3-3.6-5.2-3.6-8.6S9.6 5.7 12 3.4z"/>
+      </svg>
+      المصادر المدعومة
+    </h3>
+    <div class="chips">
+      <span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.4 8.2v7.6l6.2-3.8z"/></svg>YouTube</span>
+      <span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.4 8.2v7.6l6.2-3.8z"/></svg>TikTok</span>
+      <span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.4 8.2v7.6l6.2-3.8z"/></svg>Instagram</span>
+      <span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.4 8.2v7.6l6.2-3.8z"/></svg>X (Twitter)</span>
+      <span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.4 8.2v7.6l6.2-3.8z"/></svg>Facebook</span>
+      <span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.4 8.2v7.6l6.2-3.8z"/></svg>Vimeo</span>
+      <span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.4 8.2v7.6l6.2-3.8z"/></svg>Reddit</span>
+      <span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 12h.9M9 7.6v8.8M12 5.4v13.2M15 8.8v6.4M18.4 12h.9"/></svg>SoundCloud</span>
+      <span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.4 8.2v7.6l6.2-3.8z"/></svg>Pinterest</span>
+      <span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.4 8.2v7.6l6.2-3.8z"/></svg>Twitch</span>
+      <span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 3.8h6.6l4 4v12.4H7.2z"/><path d="M13.8 3.8v4h4"/></svg>روابط MP4 مباشرة</span>
+    </div>
+    <p class="tiny">الصفحة بتكلّم خدمتين مفتوحتين من المتصفح نفسه: نسخ <bdi>cobalt</bdi> المفتوحة و<bdi>gendownload</bdi>. الدعم بيختلف من موقع لموقع، وممكن الخدمة ترفض الطلب.</p>
+  </section>
+
+  <details class="legal">
+    <summary>
+      <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="8.8"/><path d="M12 11v5.6"/><path d="M12 7.8h.01"/>
+      </svg>
+      إيه اللي بيشتغل وإيه اللي لأ
+    </summary>
+    <p><strong>روابط الملفات المباشرة</strong> (MP4 · MP3 · WebM · صور): بتنزل من غير أي خدمة خارجية.</p>
+    <p><strong>TikTok:</strong> بيشتغل عن طريق نسخة <bdi>cobalt</bdi> عامة — اتجرّب فعليًا وطلع ملف فيديو كامل.</p>
+    <p><strong>YouTube:</strong> يوتيوب بقى يطلب تسجيل دخول من سيرفرات الخدمات العامة، فالفيديو غالبًا بيرجع خطأ. الصوت (MP3) والفيديوهات القصيرة بتنجح أحيانًا. لو فشل، الرسالة هتقولك السبب بالظبط.</p>
+    <p><strong>Instagram و X:</strong> معظم المحتوى بقى محتاج تسجيل دخول، فالخدمات العامة بترفضه.</p>
+    <p>محتوى خاص أو مدفوع أو محمي (DRM): مش مدعوم. نزّل بس اللي تملكه أو المسموح بتحميله.</p>
+  </details>
+
+  <details class="legal">
+    <summary>
+      <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3.6 18.9 6v5.6c0 4.4-2.9 7.3-6.9 8.9-4-1.6-6.9-4.5-6.9-8.9V6z"/>
+      </svg>
+      ملاحظة مهمة
+    </summary>
+    <p>نزّل بس المحتوى اللي تملكه أو المسموح بتحميله. تحميل محتوى مش من حقك ممكن يخالف شروط المنصة.</p>
+  </details>
+
+</main>
+
+<footer class="foot">
+  <span>MediaGrab · نسخة بدون سيرفر · بتشتغل كلها في المتصفح</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
